@@ -63,19 +63,38 @@
     links.find(link=>link.tabIndex===0).scrollIntoView({block:'nearest',behavior:'instant'})
   })
 
-  for(const gallery of document.querySelectorAll('.scope-gallery')){
-    const slides=Array.from(gallery.querySelectorAll('.service-photo'))
-    const tools=gallery.querySelector('.gallery-tools')
-    const viewport=gallery.querySelector('.service-slides')
-    let at=0
-    function step(delta){
-      at=(at+delta+slides.length)%slides.length
-      slides.forEach((el,i)=>el.hidden=i!==at)
-      tools.querySelector('span').textContent=(at+1)+' / '+slides.length
+  const scene = document.querySelector('.room-map')
+  const roomImage = scene.querySelector('img')
+  const chooser = scene.querySelector('.scene-switch')
+  const spaces = Array.from(chooser.querySelectorAll('button'))
+  const property = Array.from(document.querySelectorAll('#scope-form [name="property"]'))
+  const previews = []
+  const viewer = document.getElementById('photo-view')
+  const viewerPhoto = viewer.querySelector('img')
+  let movePhoto
+  let changeId = 0
+
+  function chooseSpace(index){
+    const option = spaces[index]
+    property[index].checked = true
+    spaces.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+    previews.forEach(goTo=>goTo(index))
+    scene.dataset.space=option.dataset.image
+    const request = ++changeId
+    roomImage.alt=option.dataset.alt
+    roomImage.src='assets/inspiration/'+option.dataset.image+'.jpg'
+    if(!prefersStill.matches && roomImage.decode && roomImage.animate){
+      roomImage.decode().then(()=>{
+        if(request===changeId) roomImage.animate([{opacity:.5,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:440,easing:'ease-out'})
+      }).catch(()=>{})
     }
-    tools.hidden=false
-    tools.querySelector('.previous-shot').onclick=()=>step(-1)
-    tools.querySelector('.next-shot').onclick=()=>step(1)
+  }
+  spaces.forEach((button,index)=>{
+    button.onclick=()=>chooseSpace(index)
+    property[index].onchange=()=>chooseSpace(index)
+  })
+
+  function swipe(viewport,step){
     let start=null
     viewport.addEventListener('touchstart',event=>{
       start=event.touches.length===1 ? event.touches[0] : null
@@ -89,6 +108,47 @@
       if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) step(dx<0?1:-1)
     },{passive:true})
   }
+  viewer.querySelector('.prev').onclick=()=>movePhoto(-1)
+  viewer.querySelector('.next').onclick=()=>movePhoto(1)
+  viewer.querySelector('.close').onclick=()=>viewer.close()
+  viewer.onkeydown=event=>{
+    if(event.key==='ArrowLeft')movePhoto(-1)
+    if(event.key==='ArrowRight')movePhoto(1)
+  }
+  swipe(viewer.querySelector('.full-photo'),delta=>movePhoto(delta))
+  for(const gallery of document.querySelectorAll('.scope-gallery')){
+    const slides=Array.from(gallery.querySelectorAll('.service-photo'))
+    const tools=gallery.querySelector('.gallery-tools')
+    const viewport=gallery.querySelector('.service-slides')
+    let at=0
+    function showPhoto(index){
+      at=index
+      slides.forEach((el,i)=>el.hidden=i!==at)
+      tools.querySelector('span').textContent=(at+1)+' / '+slides.length
+      if(viewer.open && movePhoto===step){
+        const source=slides[at].querySelector('img')
+        viewerPhoto.src=source.src
+        viewerPhoto.alt=source.alt
+        viewer.querySelector('p').textContent=source.alt+' · '+slides[at].querySelector('small').textContent+' · '+(at+1)+' / '+slides.length
+      }
+    }
+    function step(delta){showPhoto((at+delta+slides.length)%slides.length)}
+    previews.push(showPhoto)
+    tools.hidden=false
+    tools.querySelector('.previous-shot').onclick=()=>step(-1)
+    tools.querySelector('.next-shot').onclick=()=>step(1)
+    swipe(viewport,step)
+    const expand=gallery.querySelector('.expand-example')
+    if(viewer.showModal){
+      expand.hidden=false
+      expand.onclick=()=>{
+        movePhoto=step
+        viewer.showModal()
+        showPhoto(at)
+      }
+    }
+  }
+  chooser.hidden=false
 
   const form=document.getElementById('scope-form')
   const boxes=Array.from(form.querySelectorAll('[name="work"]'))

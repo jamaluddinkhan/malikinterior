@@ -10,11 +10,16 @@
     <div class="service-intro">
       <p class="label">Our services</p>
       <h1 id="services-title"><span>From plan to</span> <span><em>final fitting.</em></span></h1>
-      <p>One team for interior design, civil work, painting and custom furniture across Mumbai, Thane and Navi Mumbai.</p>
+      <p>Choose a space and tap a detail to explore how we plan the layout, finish the surfaces and build the furniture.</p>
       <a class="btn" href="#project-brief">Plan your project</a>
     </div>
-    <div class="room-map" role="group" aria-label="Explore services in this room">
-      <img src="assets/room7.jpg" alt="Sunlit living space with a timber ceiling, woven pendant and built-in cabinets" fetchpriority="high" width="1920" height="1440">
+    <div class="room-map" data-space="home" role="group" aria-label="Explore services in this room">
+      <img src="assets/inspiration/home.jpg" alt="Contemporary lounge with recessed wooden shelving and warm lighting" fetchpriority="high" width="1200" height="900">
+      <div class="scene-switch" role="group" aria-label="Choose a space to explore" hidden>
+        <button type="button" aria-pressed="true" data-image="home" data-alt="Contemporary lounge with recessed wooden shelving and warm lighting">Home</button>
+        <button type="button" aria-pressed="false" data-image="office" data-alt="Open office with a glass meeting room and shared work tables">Office</button>
+        <button type="button" aria-pressed="false" data-image="cafe" data-alt="Bright café with a green counter, large windows and wood flooring">Café</button>
+      </div>
       <a href="#design" class="point point-design">Interior design</a>
       <a href="#civil" class="point point-civil">Flooring</a>
       <a href="#paint" class="point point-paint">Finishes</a>
@@ -38,10 +43,11 @@
       </div>
       <figure class="scope-gallery">
         <div class="service-slides" aria-live="polite">
-          <div class="service-photo"><img src="assets/10.jpg" alt="Living and dining area" loading="lazy"><p>Living and dining area<small>Gulistan, Dahisar</small></p></div>
-          <div class="service-photo drawing" hidden><img src="assets/2d.jpg" alt="Measured floor plan" loading="lazy"><p>Measured floor plan<small>2D layout example</small></p></div>
-          <div class="service-photo drawing" hidden><img src="assets/3d.jpg" alt="Cutaway model of a furnished home" loading="lazy"><p>Cutaway model of a furnished home<small>3D visualisation example</small></p></div>
+          <div class="service-photo"><img src="assets/inspiration/dining.jpg" alt="Open kitchen and dining layout" loading="lazy"><p>Open kitchen and dining layout<small>Home inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/workspace.jpg" alt="Shared desks and meeting zones" loading="lazy"><p>Shared desks and meeting zones<small>Office inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/seating.jpg" alt="Aisle beside a banquette" loading="lazy"><p>Aisle beside a banquette<small>Café inspiration</small></p></div>
         </div>
+        <button class="expand-example" type="button" aria-label="Open full-screen inspiration gallery" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
         <div class="gallery-tools" hidden>
           <button type="button" class="previous-shot" aria-label="Previous interior design photo"></button>
           <span>1 / 3</span>
@@ -59,10 +65,11 @@
       </div>
       <figure class="scope-gallery">
         <div class="service-slides" aria-live="polite">
-          <div class="service-photo"><img src="assets/35.jpg" alt="Tiled bathroom and vanity" loading="lazy"><p>Tiled bathroom and vanity<small>Neelkanth Palms, Thane</small></p></div>
-          <div class="service-photo" hidden><img src="assets/38.jpg" alt="Living room floor finish" loading="lazy"><p>Living room floor finish<small>Neelkanth Palms, Thane</small></p></div>
-          <div class="service-photo" hidden><img src="assets/19.jpg" alt="Kitchen wall and counter junction" loading="lazy"><p>Kitchen wall and counter junction<small>Gulistan, Dahisar</small></p></div>
+          <div class="service-photo"><img src="assets/inspiration/tiles.jpg" alt="Marble wall and mosaic floor tiles" loading="lazy"><p>Marble wall and mosaic floor tiles<small>Home inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/partitions.jpg" alt="Glazed partitions and timber flooring" loading="lazy"><p>Glazed partitions and timber flooring<small>Office inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/paving.jpg" alt="Continuous floor around table groups" loading="lazy"><p>Continuous floor around table groups<small>Café inspiration</small></p></div>
         </div>
+        <button class="expand-example" type="button" aria-label="Open full-screen inspiration gallery" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
         <div class="gallery-tools" hidden>
           <button type="button" class="previous-shot" aria-label="Previous civil work photo"></button>
           <span>1 / 3</span>
@@ -80,10 +87,11 @@
       </div>
       <figure class="scope-gallery">
         <div class="service-slides" aria-live="polite">
-          <div class="service-photo"><img src="assets/13.jpg" alt="Bedroom wall finishes" loading="lazy"><p>Bedroom wall finishes<small>Gulistan, Dahisar</small></p></div>
-          <div class="service-photo" hidden><img src="assets/3.jpg" alt="Recessed bedroom ceiling" loading="lazy"><p>Recessed bedroom ceiling<small>Garnet, Mulund</small></p></div>
-          <div class="service-photo" hidden><img src="assets/9.jpg" alt="Bedroom feature wall and headboard" loading="lazy"><p>Bedroom feature wall and headboard<small>Gulistan, Dahisar</small></p></div>
+          <div class="service-photo"><img src="assets/inspiration/olive.jpg" alt="Olive accent wall with neutral seating" loading="lazy"><p>Olive accent wall with neutral seating<small>Home inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/panels.jpg" alt="Charcoal cabinets and exposed timber" loading="lazy"><p>Charcoal cabinets and exposed timber<small>Office inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/green.jpg" alt="Deep green wall with brass lighting" loading="lazy"><p>Deep green wall with brass lighting<small>Café inspiration</small></p></div>
         </div>
+        <button class="expand-example" type="button" aria-label="Open full-screen inspiration gallery" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
         <div class="gallery-tools" hidden>
           <button type="button" class="previous-shot" aria-label="Previous painting photo"></button>
           <span>1 / 3</span>
@@ -101,10 +109,11 @@
       </div>
       <figure class="scope-gallery">
         <div class="service-slides" aria-live="polite">
-          <div class="service-photo"><img src="assets/18.jpg" alt="Two-tone kitchen cabinetry" loading="lazy"><p>Two-tone kitchen cabinetry<small>Gulistan, Dahisar</small></p></div>
-          <div class="service-photo" hidden><img src="assets/6.jpg" alt="Built-in bedroom wardrobe" loading="lazy"><p>Built-in bedroom wardrobe<small>Gulistan, Dahisar</small></p></div>
-          <div class="service-photo" hidden><img src="assets/36.jpg" alt="Custom home office desk" loading="lazy"><p>Custom home office desk<small>Neelkanth Palms, Thane</small></p></div>
+          <div class="service-photo"><img src="assets/inspiration/kitchen.jpg" alt="Kitchen island and fitted cabinets" loading="lazy"><p>Kitchen island and fitted cabinets<small>Home inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/desks.jpg" alt="Wall-to-wall workstations" loading="lazy"><p>Wall-to-wall workstations<small>Office inspiration</small></p></div>
+          <div class="service-photo" hidden><img src="assets/inspiration/counter.jpg" alt="Window counter with timber stools" loading="lazy"><p>Window counter with timber stools<small>Café inspiration</small></p></div>
         </div>
+        <button class="expand-example" type="button" aria-label="Open full-screen inspiration gallery" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
         <div class="gallery-tools" hidden>
           <button type="button" class="previous-shot" aria-label="Previous furniture photo"></button>
           <span>1 / 3</span>
@@ -113,6 +122,11 @@
       </figure>
     </article>
   </section>
+  <dialog id="photo-view" aria-label="Design inspiration">
+    <button class="close" type="button" aria-label="Close full-screen photo">×</button>
+    <div class="full-photo"><img alt=""><button class="prev" type="button" aria-label="Previous image"></button><button class="next" type="button" aria-label="Next image"></button></div>
+    <p aria-live="polite"></p>
+  </dialog>
   <section class="service-brief" id="project-brief" aria-labelledby="brief-title">
     <div>
       <p class="label">Start a conversation</p>

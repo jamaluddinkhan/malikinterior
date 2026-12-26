@@ -17,10 +17,23 @@
 .point::after{content:"";position:absolute;z-index:-1;left:13px;right:-14px;top:50%;transform:translateY(-50%);background:#171717d9;border-radius:0 3px 3px 0;height:2.1rem;transition:background .25s}
 .point:is(:hover,:focus-visible)::before{transform:scale(1.14) rotate(90deg)}
 .point:is(:hover,:focus-visible)::after{background:#171717}
-.point-design{left:54%;top:21%}
-.point-paint{left:14%;top:11%;animation-delay:.43s}
-.point-furniture{left:64%;top:60%;animation-delay:.54s}
-.point-civil{left:17%;top:81%;animation-delay:.65s}
+.scene-switch{position:absolute;top:clamp(14px,1.8vw,32px);left:50%;transform:translateX(-50%);display:flex;padding:4px;background:#171717d9;backdrop-filter:blur(14px);border-radius:40px;box-shadow:0 5px 20px #0002;color:#fff;max-width:94%}
+.scene-switch button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 clamp(14px,1.5vw,26px);border-radius:28px;font-weight:650;font-size:.92rem}
+.scene-switch button:hover{background:#ffffff29}
+.scene-switch button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.scene-switch button[aria-pressed=true]:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.point-design{left:16%;top:53%}
+.point-paint{left:27%;top:29%;animation-delay:.43s}
+.point-furniture{left:60%;top:44%;animation-delay:.54s}
+.point-civil{left:46%;top:80%;animation-delay:.65s}
+.room-map[data-space=office] .point-design{left:47%;top:32%}
+.room-map[data-space=office] .point-paint{left:11%;top:24%}
+.room-map[data-space=office] .point-furniture{left:63%;top:53%}
+.room-map[data-space=office] .point-civil{left:32%;top:78%}
+.room-map[data-space=cafe] .point-paint{left:11%;top:35%}
+.room-map[data-space=cafe] .point-design{left:55%;top:24%}
+.room-map[data-space=cafe] .point-furniture{left:29%;top:56%}
+.room-map[data-space=cafe] .point-civil{left:51%;top:77%}
 @keyframes pin-up{from{opacity:0;transform:translateY(8px)}}
 #scope{border-top:1px solid var(--rule);scroll-margin-top:0}
 .service-choice{padding:0 var(--margin);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule);background:#f0efeb}
@@ -45,7 +58,18 @@
 .service-slides{grid-column:1/-1;grid-row:1;min-width:0}
 .service-photo img{aspect-ratio:1.23;width:100%;height:auto;animation:service-reveal .45s ease-out}
 @keyframes service-reveal{from{clip-path:inset(0 8% 0 0);opacity:.55}to{clip-path:inset(0);opacity:1}}
-.service-photo.drawing img{object-fit:contain;background:white}
+.expand-example{grid-column:1/-1;grid-row:1;align-self:start;justify-self:end;display:grid;place-items:center;color:white;background:#141414cb;border:1px solid #fff7;border-radius:50%;width:46px;height:46px;z-index:1;margin:15px}
+.expand-example:hover{background:var(--ink);transform:scale(1.05)}
+.expand-example svg{width:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+#photo-view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:clamp(12px,2vw,32px)}
+#photo-view .close{justify-self:end;line-height:1}
+.full-photo{position:relative;min-height:0;touch-action:pan-y pinch-zoom}
+.full-photo img{position:absolute;inset:0;height:100%;object-fit:contain}
+.full-photo button{position:absolute;top:50%;transform:translateY(-50%);background:#171717b5}
+.full-photo button:hover{background:white;color:var(--ink)}
+.full-photo .prev{left:0}
+.full-photo .next{right:0}
+#photo-view p{font-size:.95rem;line-height:1.5;margin:0}
 .service-photo p{margin:1.15rem calc(var(--tools) + .75rem) 0 0;min-height:3rem;line-height:1.4;font-weight:700}
 .service-photo small{display:block;font-size:.88rem;font-weight:500;color:var(--muted);margin-top:.28rem}
 .gallery-tools{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;width:var(--tools);font-size:.85rem;font-weight:650;font-variant-numeric:tabular-nums;z-index:1;align-self:end}
@@ -125,10 +149,18 @@
  .point{font-size:.78rem;gap:6px}
  .point:before{width:23px;height:23px;box-shadow:0 0 0 4px #fff5}
  .point:after{height:1.9rem;right:-10px}
- .point-paint{left:10%;top:10%}
- .point-design{left:51%;top:23%}
- .point-furniture{left:56%;top:55%}
- .point-civil{left:12%;top:77%}
+ .room-map{min-height:300px}
+ .scene-switch{top:12px}
+ .scene-switch button{font-size:.87rem;padding:0 13px}
+ .point-paint{left:17%;top:28%}
+ .point-design{left:6%;top:51%}
+ .point-furniture{left:57%;top:40%}
+ .point-civil{left:48%;top:77%}
+ .room-map[data-space=office] .point-paint{left:7%;top:25%}
+ .room-map[data-space=office] .point-furniture{left:52%;top:54%}
+ .room-map[data-space=cafe] .point-design{left:48%;top:25%}
+ .room-map[data-space=cafe] .point-paint{left:6%;top:33%}
+ .room-map[data-space=cafe] .point-furniture{left:20%;top:54%}
  .service-choice a{min-height:80px;gap:10px;padding:.9rem 4vw;font-size:.9rem}
  .service-choice svg{width:25px}
  .services h2{font-size:clamp(2rem,8.8vw,2.7rem)}
@@ -141,7 +173,7 @@
  .service-brief label{min-height:46px}
 }
 @media(max-width:374px){
- .point-design{left:47%;top:25%}
+ .point-design{left:5%;top:51%}
  .service-choice a{padding:.85rem .65rem;gap:7px}
  .service-choice svg{width:23px}
  .service-intro{padding-block:2rem}
