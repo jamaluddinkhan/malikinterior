@@ -99,7 +99,7 @@ if($('.cards')){
  for(const [title,area,type,rooms] of projects){
  if(s!=='All'&&s!==(type==='Commercial'?'Commercial':'Residential'))continue
  const item=document.createElement('button')
- item.innerHTML='<div class="frameCard"><img alt="" src="assets/'+Object.values(rooms)[0][0]+'.jpg"></div><h2>'+title+'</h2>'+area+' &nbsp; · &nbsp; '+type+' &nbsp; · &nbsp; View gallery'
+ item.innerHTML='<div class="frameCard"><img alt="" src="assets/'+Object.values(rooms)[0][0]+'.jpg"></div><h2>'+title+'</h2><div class="project-info"><span>'+area+' &nbsp; · &nbsp; '+type+'</span><strong>View gallery</strong></div>'
  item.onclick=()=>gallery(title,rooms)
  $('.cards').append(item)
  }
