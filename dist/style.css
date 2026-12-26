@@ -79,8 +79,26 @@ h1 span{display:block;animation:up .85s backwards}h1 span:nth-child(2){animation
 .ideas.night:before{filter:brightness(.43) sepia(.75)}
 .ideas.night{background:var(--ink)}.ideas h2{max-width:14ch;margin-bottom:25px}
 .duo,.journey{align-items:start;border-top:1px solid #dadad8}
-footer{flex-wrap:wrap;padding-block:54px}footer a,aside a{display:block}
-footer a:hover{color:var(--orange)}
+footer{display:grid;grid-template-columns:auto minmax(0,26rem) auto;align-items:start;gap:4vw;padding-block:54px}
+footer h2{font:700 .87rem/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:14px}
+footer h2:before{content:'';display:inline-block;width:24px;height:2px;background:var(--orange);margin-right:12px;vertical-align:middle}
+footer address{font-style:normal;line-height:1.75;color:#deddda;margin-bottom:10px}
+footer .btn{margin-top:26px}
+.footer-office a,.footer-phones a{display:block;width:fit-content;font-weight:600;line-height:2;color:#ff7844}
+.footer-phones a{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+footer .btn:hover,footer .logo:hover{text-decoration:none}
+aside a{display:block}
+@media(max-width:940px){
+ footer{grid-template-columns:1fr auto;gap:36px 7vw}
+ .footer-brand{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+ footer .btn{margin-top:0}
+}
+@media(max-width:600px){
+ footer{grid-template-columns:1fr;gap:28px;padding-block:40px}
+ .footer-brand{flex-wrap:wrap;gap:20px}
+ .footer-phones a{line-height:2.6}
+}
 details{border-bottom:1px solid #cececb}details:last-of-type{margin-bottom:26px}
 summary{list-style:none;font-size:1.85rem;padding:22px 0;cursor:pointer}
 summary:after{content:'+';float:right}details[open] summary:after{content:'−'}
@@ -152,7 +170,6 @@ header:has(.menu[aria-expanded=true]) nav{display:flex}
 .ideas{padding-block:70px}.wrap{width:88%}
 .filters button{font-size:.86rem;padding:7px 11px}
 dialog h2{font-size:1.55rem}.viewer img{height:54svh}
-footer{flex-direction:column;align-items:start}
 }
 @media(max-width:375px){.btn{padding-inline:12px}.touch{padding:7px}header{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
