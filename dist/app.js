@@ -41,17 +41,11 @@ if($('.hero')){
  if(scrollY<innerHeight) $('.scene').style.translate='0 '+scrollY*.15+'px'
  },{passive:true})
 }
-all('details').forEach(d=>{
- const show=()=>{const img=$('.frame img');img.src='assets/room'+d.dataset.photo+'.jpg';if(motion)img.animate([{opacity:.6},{opacity:1}],400)}
- d.ontoggle=()=>{if(d.open)show()}
- d.onmouseenter=show
- d.onmouseleave=()=>{const active=$('details[open]');if(active)$('.frame img').src='assets/room'+active.dataset.photo+'.jpg'}
-})
 if($('.plan')){
  const progress=()=>$('.plan').style.setProperty('--progress',Math.min(1,.28+scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*1.15))
  progress();document.addEventListener('scroll',progress,{passive:true})
 }
-if($('form'))$('form').onsubmit=e=>{
+if($('.contact form'))$('.contact form').onsubmit=e=>{
  e.preventDefault()
  const data=new FormData(e.target)
  const msg='Hello Malik Interior, I’m '+data.get('client')+'. I would like to discuss a project.\nLocation: '+data.get('location')+'\nSpace: '+data.get('space')+'\n'+data.get('brief')
