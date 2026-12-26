@@ -1,4 +1,5 @@
 .room-tour{background:var(--ink)}
+.room-tour.ready{height:350vh;height:350svh}
 .home-cover{position:sticky;top:0;isolation:isolate;display:flex;align-items:center;min-height:100vh;min-height:100svh;overflow:hidden;padding:118px var(--pad) 105px;color:white}
 .room-panel,.room-panel img,.cover-shade{position:absolute;inset:0;width:100%;height:100%}
 .room-panel{--x:100%;--y:0%;overflow:hidden;transform:translate(var(--x),var(--y));background:var(--ink)}
@@ -23,8 +24,7 @@
 .room-list button:is([aria-pressed=true],:hover){color:white;border-color:var(--orange)}
 .tour-next{display:flex;align-items:center;gap:12px;font-size:.88rem;font-weight:700;min-height:44px}
 .tour-next span{color:var(--orange);font-size:1.5rem}
-@media(min-height:580px) and (prefers-reduced-motion:no-preference){
-  .room-tour.ready{height:350vh;height:350svh}
+@media(prefers-reduced-motion:no-preference){
   .room-panel,.room-panel img{transition:transform .78s cubic-bezier(.65,0,.18,1)}
   .room-panel.shown:after{transition:opacity .16s .57s}
   .cover-copy{animation:room-title .62s .12s backwards}
@@ -72,6 +72,10 @@
 @media(max-height:579px){
   .cover-copy :is(h1,h2){font-size:min(11vw,10vh)}
   .cover-note{display:none}
+}
+@media(max-height:320px){
+  .home-cover{padding-block:84px 54px}
+  .cover-copy .label{margin-block:0 4px}
 }
 .journey{padding:clamp(85px,10vw,160px) var(--pad) clamp(95px,11vw,170px);background:var(--paper)}
 .journey-heading{max-width:760px;margin:0 0 clamp(52px,8vw,120px) 10%}

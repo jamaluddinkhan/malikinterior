@@ -8,7 +8,6 @@
   const panels = [...tour.querySelectorAll('.room-panel')]
   const captions = tour.querySelectorAll('.cover-copy')
   const buttons = tour.querySelectorAll('.room-list button')
-  const pinned = matchMedia('(min-height:580px) and (prefers-reduced-motion:no-preference)')
   let current = 0
   let pending = false
 
@@ -33,8 +32,9 @@
     header.classList.toggle('over-light', mobile.matches &&
       lightStart.getBoundingClientRect().top <= midpoint &&
       lightEnd.getBoundingClientRect().top > midpoint)
-    if (!pinned.matches) return
-    const progress = -tour.getBoundingClientRect().top / Math.max(1, travel())
+    const distance = travel()
+    if (distance <= 0) return
+    const progress = -tour.getBoundingClientRect().top / distance
     show(Math.min(panels.length - 1, Math.max(0, Math.floor(progress * panels.length))))
   }
 
@@ -46,10 +46,11 @@
 
   buttons.forEach((button, i) => {
     button.addEventListener('click', () => {
-      if (!pinned.matches || travel() <= 0) return show(i)
+      const distance = travel()
+      if (distance <= 0) return show(i)
       const start = window.scrollY + tour.getBoundingClientRect().top
       const fraction = i === 0 ? 0 : (i + 0.3) / panels.length
-      window.scrollTo({top: start + travel() * fraction, behavior: 'instant'})
+      window.scrollTo({top: start + distance * fraction, behavior: 'instant'})
       sync()
     })
   })
