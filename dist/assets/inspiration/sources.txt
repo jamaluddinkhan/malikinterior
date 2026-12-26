@@ -20,3 +20,5 @@ cafe.jpg   https://www.pexels.com/photo/empty-seats-inside-a-coffee-shop-5914497
 layout.jpg   https://www.pexels.com/photo/house-floor-plan-271667/
 planning.jpg   https://www.pexels.com/photo/hand-pointing-at-room-on-house-plan-8469982/
 render.jpg   https://www.pexels.com/photo/bedroom-project-on-computer-19357442/
+samples.jpg   https://www.pexels.com/photo/hand-of-a-person-holding-wooden-plank-samples-6583355/
+joinery.jpg   https://www.pexels.com/photo/crop-master-using-ruler-during-work-5973882/

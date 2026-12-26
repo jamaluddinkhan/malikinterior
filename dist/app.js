@@ -9,7 +9,7 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}
 }))
-all('.frame,.timeline article,.duo article,#studio .split>div:first-child').forEach(el=>observer.observe(el))
+all('.frame,.duo article,#studio .split>div:first-child').forEach(el=>observer.observe(el))
 function carousel(el,move){
  el.querySelector('.prev').onclick=()=>move(-1)
  el.querySelector('.next').onclick=()=>move(1)
@@ -40,10 +40,6 @@ if($('.hero')){
  if(motion)document.addEventListener('scroll',()=>{
  if(scrollY<innerHeight) $('.scene').style.translate='0 '+scrollY*.15+'px'
  },{passive:true})
-}
-if($('.plan')){
- const progress=()=>$('.plan').style.setProperty('--progress',Math.min(1,.28+scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*1.15))
- progress();document.addEventListener('scroll',progress,{passive:true})
 }
 if($('.contact form'))$('.contact form').onsubmit=e=>{
  e.preventDefault()

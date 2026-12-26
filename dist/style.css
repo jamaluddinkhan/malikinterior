@@ -69,7 +69,7 @@ h1 span{display:block;animation:up .85s backwards}h1 span:nth-child(2){animation
 .prev:before{transform:translateX(2px) rotate(225deg)}
 :is(.prev,.next,.close):hover{background:white;color:#222}
 .wrap{width:84%;max-width:1500px;margin:auto;padding:clamp(60px,8vw,140px) 0}
-.split,.duo,.journey,.cards{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.split,.duo,.cards{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
 .frame{overflow:hidden}.frame img{height:clamp(460px,43vw,730px)}
 .wrap p:not(.label){max-width:54ch;font-size:1.075rem;line-height:1.75;color:var(--muted);margin:22px 0}
 .under{text-decoration:underline 2px var(--orange);text-underline-offset:6px;font-weight:650}
@@ -78,7 +78,7 @@ h1 span{display:block;animation:up .85s backwards}h1 span:nth-child(2){animation
 .ideas:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111e,#1118 50%,transparent),url(assets/room6.jpg) center/cover;transition:filter 1s}
 .ideas.night:before{filter:brightness(.43) sepia(.75)}
 .ideas.night{background:var(--ink)}.ideas h2{max-width:14ch;margin-bottom:25px}
-.duo,.journey{align-items:start;border-top:1px solid #dadad8}
+.duo{align-items:start;border-top:1px solid #dadad8}
 footer{display:grid;grid-template-columns:auto minmax(0,26rem) auto;align-items:start;gap:4vw;padding-block:54px}
 footer h2{font:700 .87rem/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:14px}
 footer h2:before{content:'';display:inline-block;width:24px;height:2px;background:var(--orange);margin-right:12px;vertical-align:middle}
@@ -104,11 +104,6 @@ summary{list-style:none;font-size:1.85rem;padding:22px 0;cursor:pointer}
 summary:after{content:'+';float:right}details[open] summary:after{content:'−'}
 details[open] summary,summary:hover{color:var(--rust)}
 summary:after{color:var(--orange)}
-.journey>div:first-child{position:sticky;top:10vh}
-.plan{display:block;width:80%;margin:40px 0;color:var(--orange);stroke-dasharray:1400;stroke-dashoffset:calc(1250 - var(--progress,0)*1250)}
-.timeline{border-left:1px solid #ff4b0088;padding-left:36px}
-.timeline article{position:relative;padding:22px 0 8vh}
-.timeline article:before{content:'';position:absolute;left:-43px;top:38px;width:13px;height:13px;background:var(--orange);transform:rotate(45deg)}
 .filters{gap:8px;flex-wrap:wrap;margin:32px 0}
 .filters button{border:1px solid #8889;padding:8px 18px;border-radius:28px;font-weight:650}
 .filters button[aria-pressed=true],.filters button:hover{background:var(--orange);color:#111;border-color:var(--orange)}
@@ -165,8 +160,8 @@ header:has(.menu[aria-expanded=true]) nav{display:flex}
 .scroll{display:none}.counter div{width:68px}
 .actions{gap:10px}.btn{font-size:.89rem;padding-inline:18px;min-height:48px}
 .prev,.next,.close{width:43px;height:43px}
-.split,.duo,.journey,.cards{grid-template-columns:100%;gap:42px}
-.frame img{height:360px}.journey>div:first-child{position:static}
+.split,.duo,.cards{grid-template-columns:100%;gap:42px}
+.frame img{height:360px}
 .ideas{padding-block:70px}.wrap{width:88%}
 .filters button{font-size:.86rem;padding:7px 11px}
 dialog h2{font-size:1.55rem}.viewer img{height:54svh}
@@ -177,5 +172,3 @@ dialog h2{font-size:1.55rem}.viewer img{height:54svh}
 @media(pointer:fine){.cards button,.controls button,.viewer button{cursor:url("assets/pointer.svg") 14 14,pointer}}
 @media(max-width:520px){dialog[open]{display:flex;flex-direction:column}.viewer{flex:1;min-height:0}.viewer img{height:100%;position:absolute}.bar h2{font-size:1.4rem}}
 @media(max-width:1040px){header:has(.menu[aria-expanded=true]){position:fixed;inset:0 0 auto}}
-@media(max-width:520px){.journey .plan{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.plan{stroke-dashoffset:0}}
