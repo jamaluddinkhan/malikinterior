@@ -13,7 +13,11 @@ header{height:100px;position:relative;z-index:5;font-size:.94rem}
 .home header{position:absolute;inset:0 0 auto;background:transparent}
 header:after{content:'';position:absolute;inset:auto var(--pad) 0;height:1px;background:#ffffff38}
 .logo{gap:12px;color:#fff}
-.logo svg{width:50px;color:var(--gold);stroke-dasharray:280;animation:draw 1.7s ease}
+.logo img{width:76px;height:auto;aspect-ratio:1;object-fit:contain;transition:transform .3s}
+header .logo img{animation:logo-in .55s ease-out}
+footer .logo{display:flex}
+footer .logo img{width:58px}
+.logo:hover img{transform:scale(1.04)}
 .logo span{font:26px/1 Georgia;letter-spacing:.15em}
 .logo small{display:block;font:10px/1 Arial;letter-spacing:.47em;margin-top:7px}
 nav{gap:clamp(18px,2.6vw,52px)}
@@ -93,13 +97,14 @@ label{display:block;margin-bottom:22px;font-weight:500}label>*{font-weight:400}
 @keyframes up{from{opacity:0;transform:translateY(25px)}}
 @keyframes zoom{from{transform:scale(1.055)}}
 @keyframes bob{75%{transform:translateY(7px);opacity:.3}}
-@keyframes draw{from{stroke-dashoffset:280}}
+@keyframes logo-in{from{opacity:0;transform:scale(.88)}}
 .reveal{animation:up .75s both}
 .frame.reveal{animation:wipe .85s both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @view-transition{navigation:auto}
 @media(max-width:1040px){
 header{height:82px;gap:17px}
+header .logo img{width:56px}
 .touch{margin-left:auto;padding:9px 15px}
 .menu{display:block;width:32px;height:42px}
 .menu:before,.menu:after{content:'';display:block;background:white;height:1px;margin:7px 0}
@@ -108,7 +113,7 @@ header:has(.menu[aria-expanded=true]){background:var(--ink)}
 header:has(.menu[aria-expanded=true]) nav{display:flex}
 }
 @media(max-width:760px){
-.logo svg{width:37px}.logo span{font-size:20px}.logo small{font-size:8px}.logo{gap:7px}
+.logo span{font-size:20px}.logo small{font-size:8px}.logo{gap:7px}
 .touch{font-size:13px;padding:8px 12px}.touch svg{display:none}
 .hero{min-height:max(600px,100svh);padding-block:122px}.headline{margin:0}
 .hero h1{font-size:clamp(3.15rem,14vw,5.6rem)}
