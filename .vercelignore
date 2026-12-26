@@ -1,0 +1,15 @@
+.openai/
+.git/
+.env*
+*.zip
+*.log
+assets/logo.png
+assets/room0.jpg
+assets/room4.jpg
+assets/room7.jpg
+assets/inspiration/kitchen.jpg
+assets/inspiration/office.jpg
+assets/inspiration/cafe.jpg
+assets/inspiration/planning.jpg
+assets/inspiration/turnkey-living.jpg
+assets/pointer.svg

@@ -1,0 +1,60 @@
+.portfolio{max-width:1800px;margin:auto;padding:clamp(52px,6vw,105px) var(--pad) 10vw}
+.portfolio .label{color:var(--rust);margin-bottom:16px}
+.portfolio h1{font-size:clamp(3rem,7.6vw,8rem);line-height:1.08;text-wrap:balance}
+.portfolio h1 em{color:var(--rust)}
+.portfolio-tools{display:flex;align-items:center;justify-content:space-between;border-block:1px solid #17171735;margin:clamp(30px,4vw,65px) 0 32px;padding:14px 0}
+.portfolio-tools .filters{margin:0}
+.portfolio small,.album small{font:700 .72rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(38px,5vw,86px) 2.5vw}
+.portfolio-item:not([hidden]){display:block;animation:up .45s both}
+.project-cover{position:relative;overflow:hidden;aspect-ratio:1.54;background:#e9e6df}
+.project-cover img{height:100%;transition:transform .75s cubic-bezier(.22,.68,.3,1)}
+.gallery-prompt{
+  position:absolute;left:clamp(14px,1.6vw,26px);bottom:clamp(14px,1.6vw,26px);
+  display:inline-flex;align-items:center;gap:9px;padding:10px 15px;
+  border:1px solid #ffffff50;border-radius:24px;background:#171717d9;color:white;
+  font-size:.875rem;font-weight:650;line-height:1.4;transition:background .25s,color .25s
+}
+.portfolio-item:is(:hover,:focus-visible) .gallery-prompt{background:var(--paper);color:var(--ink)}
+.project-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:17px}
+.project-caption small{color:var(--rust)}
+.project-caption h2{font-size:clamp(1.7rem,2.8vw,3.5rem);margin-top:6px}
+.project-caption>span{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid #17171752;border-radius:50%;font-size:1.45rem;transition:.3s}
+.portfolio-item:is(:hover,:focus-visible) img{transform:scale(1.045)}
+.portfolio-item:is(:hover,:focus-visible) .project-caption>span{background:var(--orange);border-color:var(--orange)}
+.album[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:14px;padding:clamp(12px,2vh,30px) 4vw max(14px,env(safe-area-inset-bottom));height:100vh;height:100dvh;background:#151514}
+.album .bar{text-align:left;gap:12px}
+.album h2{font-size:clamp(1.4rem,2.6vw,2.6rem);margin-top:3px}
+.album small{color:#ff936c}
+.album .close{flex:none}
+.album .viewer{min-height:0;touch-action:pan-y pinch-zoom}
+.album .viewer img{position:absolute;inset:0;height:100%;object-fit:contain}
+.album .viewer button{top:50%;transform:translateY(-50%);cursor:pointer}
+.album .viewer button[hidden]{display:none}
+.album .viewer button:hover{background:white;color:var(--ink)}
+.photo-tools{display:flex;align-items:center;justify-content:space-between}
+.album p{font-variant-numeric:tabular-nums;margin:0;letter-spacing:.15em;font-size:.88rem}
+.filmstrip{display:flex;position:relative;max-width:100%;justify-self:center;overflow-x:auto;gap:8px;scrollbar-width:thin;scrollbar-color:#777 transparent;padding:2px 0 6px;overscroll-behavior-x:contain}
+.filmstrip button{flex:none;width:clamp(62px,7vw,108px);height:clamp(46px,8vh,76px);opacity:.55;border:2px solid transparent;outline-offset:-4px}
+.filmstrip button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1}
+.filmstrip button[aria-pressed=true]{border-color:var(--orange)}
+.filmstrip img{height:100%}
+@media(max-width:760px){
+  .portfolio-grid{grid-template-columns:100%}
+  .portfolio{padding-bottom:76px}
+  .portfolio-tools{display:block;margin-bottom:22px}
+  .portfolio-tools .filters{gap:6px}
+  .portfolio-tools button{font-size:clamp(.74rem,3.2vw,.9rem);padding:9px 2.5vw}
+  .project-cover{aspect-ratio:1.26}
+  .project-caption{padding-top:12px}
+  .project-caption>span{width:40px;height:40px}
+  .album[open]{gap:10px}
+  .album small{font-size:.63rem}
+  .album .viewer button{width:40px;height:40px}
+}
+@media(max-height:500px){
+  .album[open]{grid-template-rows:auto minmax(0,1fr) auto;padding:6px 2vw;gap:4px}
+  .album small,.album .filmstrip{display:none}
+  .album h2{font-size:1.3rem}
+  .album .close{height:38px;width:38px}
+}

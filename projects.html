@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects We Built | Malik Interior Mumbai</title>
+<meta name="description" content="Explore completed homes, offices and cafes by Malik Interior, with room-by-room photo galleries for each project.">
+<meta name="theme-color" content="#171717"><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="projects.css"><script defer src="app.js"></script><script defer src="projects.js"></script><link rel="stylesheet" href="dropdowns.css"><script defer src="dropdowns.js"></script></head>
+<body class="inner"><header><a href="index.html" class="logo" aria-label="Malik Interior home"><img src="assets/web/logo.webp" alt="Malik Interior" width="76" height="76"><span>MALIK INTERIOR<small>TURNKEY SOLUTIONS</small></span></a><nav id="nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="projects.html" aria-current="page">Projects We Built</a><a href="process.html">Our Process</a><a class="touch" href="contact.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 7q-1-4-2-4Z"/></svg>Contact Us</a></nav><button class="menu" aria-label="Toggle menu" aria-controls="nav" aria-expanded="false"></button></header>
+<main>
+  <section class="portfolio" aria-labelledby="portfolio-title">
+    <div class="portfolio-cover">
+      <p class="label">Malik Interior · Portfolio</p>
+      <h1 id="portfolio-title">Projects We <em>Built.</em></h1>
+    </div>
+    <div class="portfolio-tools">
+      <div class="filters" id="categories" role="group" aria-label="Project type">
+        <button aria-pressed="true">All</button><button aria-pressed="false">Residential</button><button aria-pressed="false">Commercial</button>
+      </div>
+    </div>
+    <template id="project-card">
+      <a class="portfolio-item" aria-haspopup="dialog">
+        <div class="project-cover">
+        <img decoding="async" alt="">
+        <span class="gallery-prompt">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="5" y="3" width="17" height="15" rx="2"/><circle cx="10" cy="8" r="1.4"/>
+            <path d="m6 16 5-4 3 2 4-5 4 4M2 7v12a2 2 0 0 0 2 2h14"/>
+          </svg>View all photos
+        </span>
+        </div>
+        <div class="project-caption"><div>
+        <small></small>
+        <h2></h2></div><span aria-hidden="true">↗</span></div>
+      </a>
+    </template>
+    <div class="portfolio-grid"></div>
+  </section>
+  <dialog class="album" aria-labelledby="album-title">
+    <div class="bar"><div><small id="album-type"></small><h2 id="album-title"></h2></div><button class="close" aria-label="Close gallery" autofocus>×</button></div>
+    <div class="viewer"><img alt=""><button aria-label="Previous photo" class="prev"></button><button aria-label="Next photo" class="next"></button></div>
+    <div class="photo-tools"><p aria-live="polite"></p></div>
+    <div class="filmstrip" role="group" aria-label="Choose a photo"></div>
+  </dialog>
+</main>
+<footer>
+  <div class="footer-brand">
+    <a href="index.html" class="logo" aria-label="Malik Interior home"><img src="assets/web/logo.webp" alt="Malik Interior" width="76" height="76"><span>MALIK INTERIOR<small>TURNKEY SOLUTIONS</small></span></a>
+    <a class="btn outline" href="https://wa.me/918692935290">WhatsApp us</a>
+  </div>
+  <div class="footer-office">
+    <h2>Mumbai office</h2>
+    <address>Shop No. 5, Plot No. 2, Sonapur Road, near Karbala Masjid, New Gautam Nagar, Govandi, Mumbai, Maharashtra, India 400043</address>
+    <a href="mailto:project@malikinterior.in">project@malikinterior.in</a>
+  </div>
+  <div class="footer-phones">
+    <h2>Call us</h2>
+    <a href="tel:+918692935290">+91 86929 35290</a>
+    <a href="tel:+918928745344">+91 89287 45344</a>
+    <a href="tel:+918356973100">+91 83569 73100</a>
+    <a href="tel:+919821085277">+91 98210 85277</a>
+  </div>
+</footer>
+</body></html>
+
